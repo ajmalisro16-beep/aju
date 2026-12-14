@@ -1,0 +1,11 @@
+# EX10: Crontab Configuration for Nightly Recipe Database Backup
+# Install with: crontab config/recipe-backup.cron
+# Runs daily at 02:00 UTC with email notifications disabled and stdout/stderr logged.
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+BACKUP_ROOT=/var/backups/larder-table
+RETENTION_DAYS=14
+
+# m h dom mon dow command
+0 2 * * * /opt/larder-table/scripts/backup_recipes_db.sh >> /var/log/larder-backup-cron.log 2>&1

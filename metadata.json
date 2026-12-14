@@ -1,0 +1,6 @@
+{
+  "name": "Larder & Table",
+  "description": "An editorial recipe archive, responsive submission studio, and culinary engineering showcase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

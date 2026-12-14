@@ -1,0 +1,188 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #faf8f4;
+  --bg-surface: #f2eee6;
+  --bg-card: #ffffff;
+  --ink-primary: #1a1917;
+  --ink-secondary: #57534e;
+  --ink-muted: #78716c;
+  --accent-forest: #1f4d3a;
+  --accent-forest-hover: #173a2b;
+  --accent-ochre: #b45309;
+  --hairline: rgba(26, 25, 23, 0.1);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* EX4: CSS Grid Recipe Gallery */
+.recipe-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+/* EX3: CSS Rounded Borders, Box Shadows & Multiple Food-Themed Card Backgrounds */
+.recipe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid rgba(26, 25, 23, 0.09);
+  box-shadow:
+    0 4px 16px -4px rgba(26, 25, 23, 0.07),
+    0 1px 3px rgba(26, 25, 23, 0.04);
+  overflow: hidden;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.recipe-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 28px -8px rgba(26, 25, 23, 0.13),
+    0 3px 8px -2px rgba(26, 25, 23, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-card,
+  .recipe-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Subdued food-themed surface backgrounds (<6% tint, high-contrast ink preserved) */
+.recipe-card[data-theme="herb-linen"] {
+  background-color: #f7f8f3;
+  background-image:
+    radial-gradient(circle at 90% 10%, rgba(31, 77, 58, 0.06), transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(31, 77, 58, 0.015) 0px,
+      rgba(31, 77, 58, 0.015) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+}
+
+.recipe-card[data-theme="citrus-cream"] {
+  background-color: #fcf9f2;
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.065), transparent 55%),
+    radial-gradient(circle at 12% 88%, rgba(245, 158, 11, 0.045), transparent 50%);
+}
+
+.recipe-card[data-theme="roast-espresso"] {
+  background-color: #f7f3ef;
+  background-image:
+    radial-gradient(circle at 92% 12%, rgba(92, 61, 46, 0.07), transparent 55%),
+    linear-gradient(160deg, rgba(120, 53, 15, 0.025) 0%, transparent 65%);
+}
+
+.recipe-card[data-theme="berry-compote"] {
+  background-color: #faf5f5;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(136, 19, 55, 0.055), transparent 55%),
+    linear-gradient(180deg, rgba(159, 18, 57, 0.015) 0%, transparent 70%);
+}
+
+.recipe-card[data-theme="olive-stone"] {
+  background-color: #f5f6f2;
+  background-image:
+    radial-gradient(circle at 88% 14%, rgba(77, 94, 59, 0.065), transparent 55%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(77, 94, 59, 0.015) 0px,
+      rgba(77, 94, 59, 0.015) 1px,
+      transparent 1px,
+      transparent 22px
+    );
+}
+
+/* Harmonize Bootstrap form controls with editorial alabaster canvas */
+.larder-bootstrap-form .form-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 0.4rem;
+}
+
+.larder-bootstrap-form .form-control,
+.larder-bootstrap-form .form-select {
+  background-color: #ffffff;
+  border: 1px solid rgba(26, 25, 23, 0.16);
+  border-radius: 10px;
+  color: var(--ink-primary);
+  font-size: 0.9375rem;
+  padding: 0.625rem 0.875rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.larder-bootstrap-form .form-control:focus,
+.larder-bootstrap-form .form-select:focus {
+  border-color: var(--accent-forest);
+  box-shadow: 0 0 0 3px rgba(31, 77, 58, 0.14);
+  outline: none;
+}
+
+.larder-bootstrap-form .form-control.is-invalid,
+.larder-bootstrap-form .form-select.is-invalid {
+  border-color: #b91c1c;
+}
+
+.larder-bootstrap-form .form-control.is-valid,
+.larder-bootstrap-form .form-select.is-valid {
+  border-color: var(--accent-forest);
+}
+
+.larder-bootstrap-form .invalid-feedback {
+  color: #b91c1c;
+  font-size: 0.8125rem;
+  margin-top: 0.35rem;
+}
+
+.larder-bootstrap-form .valid-feedback {
+  color: var(--accent-forest);
+  font-size: 0.8125rem;
+  margin-top: 0.35rem;
+}
